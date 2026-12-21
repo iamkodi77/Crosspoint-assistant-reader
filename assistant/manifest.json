@@ -1,0 +1,7 @@
+{
+  "title": "AI Reading Assistant",
+  "mount": "files",
+  "description": "Ask an AI about the book in this folder and save answers as notes to read on the device.",
+  "author": "iamkodi77",
+  "version": "1.0.0"
+}

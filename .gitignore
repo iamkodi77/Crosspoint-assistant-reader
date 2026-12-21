@@ -1,0 +1,7 @@
+dist/
+node_modules/
+.DS_Store
+
+# Device-local state: assistant.json contains a plaintext API key.
+/assistant.json
+/.crosspoint/

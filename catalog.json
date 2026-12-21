@@ -1,0 +1,19 @@
+{
+  "name": "CrossPoint AI Assistant catalog",
+  "plugins": [
+    {
+      "name": "assistant",
+      "title": "AI Reading Assistant",
+      "description": "Ask an AI about the book in this folder and save answers as notes to read on the device.",
+      "author": "iamkodi77",
+      "version": "1.0.0",
+      "base": "https://raw.githubusercontent.com/iamkodi77/Crosspoint-assistant-reader/main/assistant/",
+      "files": [
+        "manifest.json",
+        "plugin.js",
+        "device.json",
+        "README.md"
+      ]
+    }
+  ]
+}
