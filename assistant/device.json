@@ -1,0 +1,57 @@
+{
+  "title": "AI Assistant",
+  "description": "Ask about the passage synced from the web UI. Pick a task, then read the answer in Details.",
+  "author": "iamkodi77",
+  "version": "1.0.0",
+  "config": {
+    "file": "/.crosspoint/assistant.json"
+  },
+  "browse": {
+    "format": "json",
+    "url": "{cfg.base_url}/chat/completions",
+    "method": "POST",
+    "headers": {
+      "Authorization": "Bearer {cfg.api_key}",
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "body": "{\"model\":\"{cfg.model}\",\"max_tokens\":900,\"temperature\":0.7,\"messages\":[{\"role\":\"system\",\"content\":\"Reading assistant on an e-reader. Plain text, under 400 words, no markdown tables. Answer in {cfg.language}.\"},{\"role\":\"user\",\"content\":\"Summarize this passage in 3 short paragraphs. Passage from {cfg.context_title}: {cfg.context}\"}]}",
+    "items": "choices",
+    "fields": {
+      "title": "message.content",
+      "description": "message.content",
+      "id": "index"
+    },
+    "page_size": 8,
+    "lists": [
+      { "title": "Summarize passage" },
+      {
+        "title": "Explain passage",
+        "body": "{\"model\":\"{cfg.model}\",\"max_tokens\":900,\"temperature\":0.7,\"messages\":[{\"role\":\"system\",\"content\":\"Reading assistant on an e-reader. Plain text, under 400 words, no markdown tables. Answer in {cfg.language}.\"},{\"role\":\"user\",\"content\":\"Explain this passage: meaning, why it matters here, and hard words. Passage from {cfg.context_title}: {cfg.context}\"}]}"
+      },
+      {
+        "title": "Translate passage",
+        "body": "{\"model\":\"{cfg.model}\",\"max_tokens\":900,\"temperature\":0.7,\"messages\":[{\"role\":\"system\",\"content\":\"Reading assistant on an e-reader. Plain text, under 400 words, no markdown tables.\"},{\"role\":\"user\",\"content\":\"Translate only this passage into {cfg.language}. Passage: {cfg.context}\"}]}"
+      },
+      {
+        "title": "Key points",
+        "body": "{\"model\":\"{cfg.model}\",\"max_tokens\":900,\"temperature\":0.7,\"messages\":[{\"role\":\"system\",\"content\":\"Reading assistant on an e-reader. Plain text, under 400 words, no markdown tables. Answer in {cfg.language}.\"},{\"role\":\"user\",\"content\":\"List the key points of this passage as short bullets. Passage: {cfg.context}\"}]}"
+      },
+      {
+        "title": "Dictionary help",
+        "body": "{\"model\":\"{cfg.model}\",\"max_tokens\":900,\"temperature\":0.7,\"messages\":[{\"role\":\"system\",\"content\":\"Reading assistant on an e-reader. Plain text, under 400 words, no markdown tables. Answer in {cfg.language}.\"},{\"role\":\"user\",\"content\":\"Explain difficult words in this passage: meaning here, translation, synonyms. Passage: {cfg.context}\"}]}"
+      },
+      {
+        "title": "Simplify passage",
+        "body": "{\"model\":\"{cfg.model}\",\"max_tokens\":900,\"temperature\":0.7,\"messages\":[{\"role\":\"system\",\"content\":\"Reading assistant on an e-reader. Plain text, under 400 words, no markdown tables. Answer in {cfg.language}.\"},{\"role\":\"user\",\"content\":\"Simplify this passage, keeping all key facts. Passage: {cfg.context}\"}]}"
+      },
+      {
+        "title": "Ask a question (then tap Search)",
+        "body": "{\"model\":\"{cfg.model}\",\"max_tokens\":900,\"temperature\":0.7,\"messages\":[{\"role\":\"system\",\"content\":\"Reading assistant on an e-reader. Plain text, under 400 words, no markdown tables. Answer in {cfg.language}.\"},{\"role\":\"user\",\"content\":\"Passage: {cfg.context} Instruction: answer the question after Question: about the passage. If Question is empty, reply only: Tap Search and type your question. Question: {query_raw}\"}]}"
+      }
+    ],
+    "search": {
+      "body": "{\"model\":\"{cfg.model}\",\"max_tokens\":900,\"temperature\":0.7,\"messages\":[{\"role\":\"system\",\"content\":\"Reading assistant on an e-reader. Plain text, under 400 words, no markdown tables. Answer in {cfg.language}.\"},{\"role\":\"user\",\"content\":\"Passage: {cfg.context} Question: {query_raw} Answer concisely about the passage.\"}]}"
+    }
+  }
+}

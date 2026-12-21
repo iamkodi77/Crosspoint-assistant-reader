@@ -1,0 +1,13 @@
+{
+  "name": "crosspoint-ai-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI reading assistant SD plugin for CrossPoint firmware (XTEink X3/X4)",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate.mjs",
+    "package": "python3 scripts/package.py"
+  }
+}
